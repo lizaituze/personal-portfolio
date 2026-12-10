@@ -1,41 +1,41 @@
 /* Liza Ituze — portfolio
-   Dark, clean developer style. */
+   Dark chocolate and caramel developer style. */
 
 :root {
-  --bg: #0A0C10;
-  --surface: #11141B;
-  --surface-2: #161A23;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #E8EAF0;
-  --muted: #8E96A8;
-  --accent: #8B8CFF;
-  --accent-2: #4FD1C5;
+  --bg: #1A120D;
+  --surface: #241913;
+  --surface-2: #2D2018;
+  --border: rgba(255, 236, 214, 0.09);
+  --border-strong: rgba(255, 236, 214, 0.18);
+  --text: #F6EBDD;
+  --muted: #BCA591;
+  --accent: #D4945A;
+  --accent-2: #F0C996;
   --gradient: linear-gradient(120deg, var(--accent), var(--accent-2));
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
   --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
-  --header-bg: rgba(10, 12, 16, 0.75);
-  --tint: rgba(255, 255, 255, 0.04);
-  --grid: rgba(255, 255, 255, 0.035);
+  --header-bg: rgba(26, 18, 13, 0.8);
+  --tint: rgba(255, 236, 214, 0.045);
+  --grid: rgba(255, 236, 214, 0.035);
   --live: #34D399;
   color-scheme: dark;
 }
 
 /* Light theme (switched with the sun/moon button) */
 [data-theme="light"] {
-  --bg: #F7F8FB;
+  --bg: #FBF5EE;
   --surface: #FFFFFF;
-  --surface-2: #F1F3F8;
-  --border: rgba(15, 20, 35, 0.09);
-  --border-strong: rgba(15, 20, 35, 0.18);
-  --text: #111827;
-  --muted: #5B6476;
-  --accent: #5B5BF0;
-  --accent-2: #0F9F94;
-  --header-bg: rgba(247, 248, 251, 0.8);
-  --tint: rgba(15, 20, 35, 0.05);
-  --grid: rgba(15, 20, 35, 0.045);
+  --surface-2: #F5EADF;
+  --border: rgba(60, 35, 20, 0.09);
+  --border-strong: rgba(60, 35, 20, 0.18);
+  --text: #2A1A11;
+  --muted: #7B6455;
+  --accent: #8A4B2A;
+  --accent-2: #C07A45;
+  --header-bg: rgba(251, 245, 238, 0.82);
+  --tint: rgba(60, 35, 20, 0.05);
+  --grid: rgba(60, 35, 20, 0.045);
   --live: #059669;
   color-scheme: light;
 }
@@ -67,8 +67,8 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(600px 400px at 20% 10%, rgba(139, 140, 255, 0.18), transparent 70%),
-    radial-gradient(500px 360px at 85% 20%, rgba(79, 209, 197, 0.12), transparent 70%),
+    radial-gradient(600px 400px at 20% 10%, rgba(212, 148, 90, 0.18), transparent 70%),
+    radial-gradient(500px 360px at 85% 20%, rgba(240, 201, 150, 0.12), transparent 70%),
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px;
   -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent);
@@ -91,7 +91,7 @@ h1, h2, h3, p, dl, dd {
 
 ::selection {
   background: var(--accent);
-  color: #0A0C10;
+  color: #1A120D;
 }
 
 :focus-visible {
@@ -138,7 +138,7 @@ h1, h2, h3, p, dl, dd {
   height: 32px;
   border-radius: 8px;
   background: var(--gradient);
-  color: #0A0C10;
+  color: #1A120D;
   font-size: 0.8rem;
   font-weight: 800;
 }
@@ -288,7 +288,7 @@ h1 {
 }
 
 .btn-primary:hover {
-  box-shadow: 0 8px 30px rgba(139, 140, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(212, 148, 90, 0.35);
 }
 
 .btn-ghost {
@@ -334,7 +334,7 @@ h1 {
   padding: 4px;
   border-radius: 50%;
   background: conic-gradient(from var(--angle), var(--accent), var(--accent-2), var(--accent));
-  box-shadow: 0 20px 80px rgba(139, 140, 255, 0.25);
+  box-shadow: 0 20px 80px rgba(212, 148, 90, 0.25);
   animation: spin-ring 8s linear infinite, float 6s ease-in-out infinite;
 }
 
@@ -479,7 +479,7 @@ h3 {
 }
 
 .project:hover {
-  border-color: rgba(139, 140, 255, 0.4);
+  border-color: rgba(212, 148, 90, 0.4);
   transform: translateY(-4px);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
@@ -505,7 +505,7 @@ h3 {
 }
 
 .status-progress {
-  border-color: rgba(139, 140, 255, 0.45);
+  border-color: rgba(212, 148, 90, 0.45);
   color: var(--accent);
 }
 
@@ -812,13 +812,13 @@ h3 {
   height: 20px;
   border-radius: 6px;
   background: var(--accent);
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(139, 140, 255, 0.6);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(212, 148, 90, 0.6);
   animation: drive-right 5s linear infinite;
 }
 
 .lane-b .car {
   background: var(--accent-2);
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(79, 209, 197, 0.6);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(240, 201, 150, 0.6);
   animation-name: drive-left;
   animation-duration: 6s;
 }
@@ -928,7 +928,7 @@ h3 {
 
 @keyframes book {
   0%, 100% { background: var(--tint); }
-  10%, 45% { background: rgba(139, 140, 255, 0.55); }
+  10%, 45% { background: rgba(212, 148, 90, 0.55); }
 }
 
 /* Cards tilt toward the mouse (set by script.js) */
@@ -1081,7 +1081,7 @@ h3 {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(139, 140, 255, 0.13), transparent 70%);
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(212, 148, 90, 0.13), transparent 70%);
   opacity: 0;
   transition: opacity 0.3s;
 }

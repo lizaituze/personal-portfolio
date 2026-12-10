@@ -9,7 +9,7 @@ function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
   localStorage.setItem('theme', theme);
   themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  themeMeta.setAttribute('content', theme === 'dark' ? '#0A0C10' : '#F7F8FB');
+  themeMeta.setAttribute('content', theme === 'dark' ? '#1A120D' : '#FBF5EE');
 }
 
 setTheme(document.documentElement.dataset.theme);

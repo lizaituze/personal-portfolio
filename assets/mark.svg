@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B8CFF"/><stop offset="1" stop-color="#4FD1C5"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D4945A"/><stop offset="1" stop-color="#F0C996"/></linearGradient></defs>
   <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="42" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#0A0C10" text-anchor="middle">LI</text>
+  <text x="32" y="42" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#1A120D" text-anchor="middle">LI</text>
 </svg>
