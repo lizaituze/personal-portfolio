@@ -14,6 +14,7 @@
   --gradient: linear-gradient(120deg, var(--accent), var(--accent-2));
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --display: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
   --header-bg: rgba(10, 12, 16, 0.75);
   --tint: rgba(255, 255, 255, 0.04);
   --grid: rgba(255, 255, 255, 0.035);
@@ -1114,4 +1115,19 @@ h3 {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Headings use the chunky display font */
+h1,
+h2,
+h3,
+.role,
+.logo,
+.stat strong,
+.marquee-track {
+  font-family: var(--display);
+}
+
+h1 {
+  letter-spacing: -0.03em;
 }
