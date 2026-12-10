@@ -1,288 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    // Apply the saved theme before the page draws, so it doesn't flash.
+    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.classList.add('js');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Liza Ituze</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      const storedTheme = localStorage.getItem('theme');
-      document.documentElement.dataset.theme = storedTheme || 'dark';
-    }());
-  </script>
+  <title>Liza Ituze — Software &amp; AI Engineer</title>
+  <meta name="description" content="Liza Ituze — software engineer specialising in AI and machine learning, studying at African Leadership University in Kigali, Rwanda." />
+  <meta name="theme-color" content="#0A0C10" />
+  <link rel="canonical" href="https://lizaituze.vercel.app/" />
+  <meta property="og:title" content="Liza Ituze — Software &amp; AI Engineer" />
+  <meta property="og:description" content="Software engineer building clean, accessible web products. Based in Kigali, Rwanda." />
+  <meta property="og:url" content="https://lizaituze.vercel.app/" />
+  <meta property="og:image" content="https://lizaituze.vercel.app/assets/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/mark-180.png" />
+
+  <!-- Fonts: Inter (text) + JetBrains Mono (code-style labels), free from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="assets/logo.png?v=2" type="image/png" sizes="any">
-  <link rel="shortcut icon" href="assets/logo.png?v=2" type="image/png">
-  <link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="assets/logo.png?v=2">
 </head>
-<body data-page="home">
-  <header class="site-header">
-    <nav class="navbar">
-      <a class="logo" href="#home" aria-label="Go to home section">
-        <span class="logo-badge" aria-hidden="true">IL</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <div class="nav-links" id="primary-navigation">
-        <a class="nav-link active" href="#home">Home</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#resume">Resume</a>
-        <a class="nav-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#contact">Contact</a>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+
+  <header class="header">
+    <nav class="nav wrap">
+      <a class="logo" href="#top"><span class="logo-mark">LI</span>Liza Ituze</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a class="nav-cta" href="#contact">Contact</a>
       </div>
-      <button class="theme-toggle" type="button" aria-label="Toggle theme" aria-pressed="false">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-15h-1.5V1.5h3V3H12Zm0 21h-1.5v-1.5h3V24H12ZM4.69 5.75 3.63 4.69l1.06-1.06 1.06 1.06L4.69 5.75Zm14.56 14.56-1.06-1.06 1.06-1.06 1.06 1.06-1.06 1.06ZM3 13.5H1.5v-3H3v3Zm21 0h-1.5v-3H24v3Zm-4.81-7.75-1.06-1.06 1.06-1.06 1.06 1.06-1.06 1.06ZM6.81 19.31l-1.06-1.06 1.06-1.06 1.06 1.06-1.06 1.06ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
-        </svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 15.5A9 9 0 0 1 8.5 3 7.5 7.5 0 1 0 21 15.5Z"/>
-        </svg>
-        <span class="sr-only">Toggle theme</span>
-      </button>
     </nav>
   </header>
 
   <main>
-    <section id="home" class="hero section reveal">
-      <div class="hero-content reveal">
-        <p class="eyebrow">Portfolio Website</p>
-        <h1>Liza Ituze</h1>
-        <h2>Aspiring Software Engineer</h2>
-        <p class="hero-text">
-          I build modern, responsive web experiences with a focus on clean frontend design,
-          thoughtful interactions, and scalable full-stack foundations.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">View Projects</a>
-          <a class="btn btn-secondary" href="#contact">Let's Connect</a>
+    <!-- Hero -->
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <p class="badge"><span class="dot"></span>Available for internships &amp; junior roles</p>
+        <h1 class="split" aria-label="Liza Ituze">Liza Ituze</h1>
+        <p class="role" aria-label="Software &amp; AI Engineer">Software &amp; AI Engineer</p>
+        <p class="lead">I build clean, accessible web products and I'm specialising in AI and machine learning. Software Engineering student at African Leadership University, based in Kigali, Rwanda.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="assets/Liza-Ituze-CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/lizaituze" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.48v-1.77c-2.78.62-3.37-1.22-3.37-1.22-.46-1.2-1.12-1.52-1.12-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.59 2.34 1.13 2.91.86.09-.67.35-1.13.63-1.39-2.22-.26-4.56-1.13-4.56-5.02 0-1.11.38-2.01 1-2.72-.1-.26-.43-1.3.1-2.71 0 0 .82-.27 2.7 1.04a9.02 9.02 0 0 1 4.9 0c1.88-1.31 2.7-1.04 2.7-1.04.53 1.41.2 2.45.1 2.71.62.71 1 1.61 1 2.72 0 3.9-2.35 4.75-4.58 5 .36.32.68.95.68 1.92v2.85c0 .27.18.59.69.48A10.28 10.28 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/ituze-liza" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+          </a>
+          <a href="mailto:lizaituze1@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+          </a>
         </div>
       </div>
-      <div class="hero-panel reveal">
-        <img src="assets/profile.jpg" alt="Liza Ituze photo" class="profile-photo" />
-        <div class="stat-card">
-          <span>Frontend Focus</span>
-          <strong>HTML, CSS, JavaScript</strong>
-        </div>
-        <div class="stat-grid">
-          <div class="mini-card">
-            <span>Responsive</span>
-            <strong>Mobile-first layouts</strong>
-          </div>
-          <div class="mini-card">
-            <span>Full-Stack Curiosity</span>
-            <strong>React, Node.js</strong>
-          </div>
-        </div>
+      <div class="photo-wrap">
+      <div class="photo">
+        <img src="assets/profile-900.jpg" width="900" height="900" alt="Liza Ituze" />
+      </div>
       </div>
     </section>
 
-    <section id="about" class="page-hero section reveal">
-      <p class="eyebrow">About Me</p>
-      <h1>Biography</h1>
-      <p>
-        I am a software engineering student at African Leadership University focused on building polished digital experiences
-        that feel intuitive, accessible, and fast. I enjoy turning ideas into interfaces that solve real problems and make
-        everyday tasks easier.
-      </p>
+    <!-- Moving strip of skills -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Artificial Intelligence</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>JavaScript</span><i>✦</i><span>React</span><i>✦</i><span>Node.js</span><i>✦</i><span>Python</span><i>✦</i><span>Tailwind CSS</span><i>✦</i><span>Express.js</span><i>✦</i><span>MongoDB</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Figma</span><i>✦</i><span>Git &amp; GitHub</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section class="section wrap" id="about">
+      <p class="label">// 01. about</p>
+      <h2>About me</h2>
+      <div class="about">
+        <div class="about-text">
+          <p>I'm a Software Engineering student at African Leadership University, specialising in AI and machine learning. I also build for the web, and I enjoy turning ideas into products that are fast, accessible and easy to use.</p>
+          <p>Before tech, I spent over a year as a remote interpreter, helping people access medical, banking and social services across a language barrier. That work taught me to communicate clearly and pay attention to the people I build for — something I bring into every project.</p>
+          <p>Outside of code, I advocate for girls in technology and play basketball.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Location</dt><dd>Kigali, Rwanda</dd></div>
+          <div><dt>Education</dt><dd>BSc Software Engineering, ALU</dd></div>
+          <div><dt>Focus</dt><dd>AI / Machine Learning &amp; web</dd></div>
+          <div><dt>Languages</dt><dd>Kinyarwanda, English</dd></div>
+        </dl>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong data-count="4">4</strong><span>Live projects</span></div>
+        <div class="stat"><strong data-count="12">12</strong><span>Technologies</span></div>
+        <div class="stat"><strong data-count="3">3</strong><span>Work experiences</span></div>
+        <div class="stat"><strong data-count="1" data-suffix="+">1+</strong><span>Year of interpreting</span></div>
+      </div>
     </section>
 
-    <section class="content-grid section">
-      <article class="content-card reveal">
-        <h2>My Journey</h2>
-        <p>
-          My interest in software engineering started with curiosity about how websites are built and how design and code
-          work together. At African Leadership University, I have been developing my foundations in software engineering while
-          building interactive interfaces, learning how to structure projects, work with APIs, and think through user experience.
-        </p>
-      </article>
-      <article class="content-card reveal">
-        <h2>What Drives Me</h2>
-        <p>
-          I enjoy solving problems, improving layouts, and building interfaces that are both functional and visually strong.
-          I am especially drawn to frontend development because it combines creativity with technical precision.
-        </p>
-      </article>
-      <article class="content-card reveal full-width">
-        <h2>Frontend and Full-Stack Interest</h2>
-        <p>
-          My current focus is frontend engineering, but I also want to grow into full-stack development. I like working with
-          modern JavaScript tools, component-based UI, and server-side logic that powers reliable applications.
-        </p>
-      </article>
+    <!-- Experience -->
+    <section class="section wrap" id="experience">
+      <p class="label">// 02. experience</p>
+      <h2>Experience</h2>
+      <div class="jobs">
+        <article class="job">
+          <div class="job-head">
+            <h3>Campus Ambassador <span>@ BIZOACH</span></h3>
+            <span class="date">Sept 2026 — Present</span>
+          </div>
+          <p>Lead outreach and community engagement for BIZOACH's entrepreneurship and technology initiatives, and gather user feedback to improve engagement.</p>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Front End Intern <span>@ Igire Rwanda Organization</span></h3>
+            <span class="date">Apr — Jul 2026</span>
+          </div>
+          <p>Completed a four-month technology program, building web projects with HTML, CSS and JavaScript and collaborating with other learners.</p>
+        </article>
+        <article class="job">
+          <div class="job-head">
+            <h3>Remote Interpreter <span>@ Language Line Solutions</span></h3>
+            <span class="date">Oct 2024 — Nov 2025</span>
+          </div>
+          <p>Interpreted in medical, banking and social-work settings, keeping communication accurate and confidential.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="resume" class="page-hero section reveal">
-      <p class="eyebrow">Resume</p>
-      <h1>Education, Skills, and Experience</h1>
-      <p>
-        A concise view of my background, technical strengths, and experience as a software engineering student.
-      </p>
-      <a class="btn btn-primary" href="assets/Liza%20Ituze%20Resume.pdf" target="_blank" rel="noreferrer" title="Liza Ituze Resume">View my Resume</a>
+    <!-- Projects -->
+    <section class="section wrap" id="projects">
+      <p class="label">// 03. projects</p>
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project">
+          <div class="project-media media-traffic" aria-hidden="true">
+            <div class="lane lane-a"><span class="car"></span><span class="car"></span><span class="car"></span></div>
+            <div class="lane lane-b"><span class="car"></span><span class="car"></span><span class="car"></span></div>
+            <div class="scan"></div>
+            <div class="counter"><span>→ <b data-tick="128">128</b></span><span>← <b data-tick="96">96</b></span></div>
+          </div>
+          <div class="project-top">
+            <span class="status status-live">Live</span>
+            <!-- TODO: put the Traffic Counting Monitor link in href -->
+            <a class="project-link" href="#" target="_blank" rel="noopener" aria-label="Open Traffic Counting Monitor">↗</a>
+          </div>
+          <h3>Traffic Counting Monitor</h3>
+          <p>An AI-powered system that detects and counts vehicles moving in both directions, providing data for traffic monitoring and management. I work on the front end.</p>
+          <ul class="tags"><li>AI</li><li>Frontend</li><li>Team project</li></ul>
+        </article>
+        <article class="project">
+          <div class="project-media media-maint" aria-hidden="true">
+            <div class="mock-side"><i></i><i></i><i></i><i></i></div>
+            <div class="mock-main">
+              <div class="mock-head"><i></i><i></i></div>
+              <div class="mock-cal"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="project-top">
+            <span class="status status-live">Live</span>
+            <!-- TODO: put the Maintenance Hub link in href -->
+            <a class="project-link" href="#" target="_blank" rel="noopener" aria-label="Open Maintenance Hub">↗</a>
+          </div>
+          <h3>Maintenance Hub</h3>
+          <p>A platform connecting customers with technicians and service providers, with separate Customer, Admin, Technician and Company sections and appointment scheduling.</p>
+          <ul class="tags"><li>Capstone</li><li>Scheduling</li><li>Team project</li></ul>
+        </article>
+        <article class="project">
+          <div class="project-media media-shot">
+            <div class="browser-bar"><i></i><i></i><i></i><span>basketballbasicshub.netlify.app</span></div>
+            <div class="shot"><img src="assets/projects/basketball-basics-hub.jpg" alt="Basketball Basics Hub home page" loading="lazy" /></div>
+          </div>
+          <div class="project-top">
+            <span class="status status-live">Live</span>
+            <a class="project-link" href="https://basketballbasicshub.netlify.app/" target="_blank" rel="noopener" aria-label="Open Basketball Basics Hub">↗</a>
+          </div>
+          <h3>Basketball Basics Hub</h3>
+          <p>A platform that matches basketball players with coaches based on their goals, skill level and availability.</p>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>MongoDB</li></ul>
+        </article>
+        <article class="project">
+          <div class="project-media media-shot">
+            <div class="browser-bar"><i></i><i></i><i></i><span>kigalitour.netlify.app</span></div>
+            <div class="shot"><img src="assets/projects/kigali-city-guide.jpg" alt="Kigali City Guide home page" loading="lazy" /></div>
+          </div>
+          <div class="project-top">
+            <span class="status status-live">Live</span>
+            <a class="project-link" href="https://kigalitour.netlify.app/" target="_blank" rel="noopener" aria-label="Open Kigali City Guide">↗</a>
+          </div>
+          <h3>Kigali City Guide</h3>
+          <p>An interactive guide to Kigali with attractions, restaurants and local tips for visitors.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        </article>
+      </div>
     </section>
 
-    <section class="resume-layout section">
-      <article class="resume-block reveal">
-        <h2>Education</h2>
-        <div class="timeline-item">
-          <h3>Bachelor of Software Engineering</h3>
-          <p>African Leadership University</p>
-          <span>Currently attending and building a strong foundation in software engineering, web development, and problem solving.</span>
+    <!-- Skills -->
+    <section class="section wrap" id="skills">
+      <p class="label">// 04. skills</p>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul class="tags"><li>JavaScript</li><li>Python</li><li>HTML</li><li>CSS</li></ul>
         </div>
-      </article>
-
-      <article class="resume-block reveal">
-        <h2>Skills</h2>
-        <div class="skill-list">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-          <span>Git</span>
-          <span>React</span>
-          <span>Node.js</span>
+        <div class="skill-group">
+          <h3>Frameworks &amp; databases</h3>
+          <ul class="tags"><li>React</li><li>Node.js</li><li>Express.js</li><li>Tailwind CSS</li><li>PostgreSQL</li><li>MongoDB</li></ul>
         </div>
-      </article>
-
-      <article class="resume-block reveal">
-        <h2>Certifications</h2>
-        <ul class="clean-list">
-          <li>Responsive Web Design</li>
-          <li>JavaScript Algorithms and Data Structures</li>
-          <li>Frontend Development Fundamentals</li>
-        </ul>
-      </article>
-
-      <article class="resume-block reveal">
-        <h2>Experience</h2>
-        <div class="timeline-item">
-          <h3>SheCanCode Frontend Development</h3>
-          <p>Frontend Development Experience</p>
-          <span>
-            Gained hands-on experience with frontend development, building responsive interfaces and strengthening skills in HTML, CSS, and JavaScript.
-          </span>
+        <div class="skill-group">
+          <h3>Tools</h3>
+          <ul class="tags"><li>Git &amp; GitHub</li><li>VS Code</li><li>Figma</li></ul>
         </div>
-        <div class="timeline-item">
-          <h3>The Gym Preparatory Training</h3>
-          <p>Preparatory Training</p>
-          <span>
-            Completed preparatory training that strengthened discipline, consistency, teamwork, and personal development.
-          </span>
-        </div>
-      </article>
+      </div>
     </section>
 
-    <section id="projects" class="page-hero section reveal">
-      <p class="eyebrow">Projects</p>
-      <h1>Selected Work</h1>
-      <p>
-        A collection of projects that reflect my interest in responsive interfaces, product thinking, and practical problem solving.
-      </p>
-    </section>
-
-    <section class="projects-grid section">
-      <article class="project-card reveal">
-        <h2>Basketball Basics Hub</h2>
-        <p>
-          A player-coach matching platform that helps basketball players find coaches based on goals, skill level, and availability.
-        </p>
-        <div class="tag-row">
-          <span>React</span>
-          <span>Node.js</span>
-          <span>MongoDB</span>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-secondary" href="https://github.com/your-username/basketball-match-platform" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="btn btn-primary" href="https://basketballbasicshub.netlify.app/" target="_blank" rel="noreferrer">Live Demo</a>
-        </div>
-      </article>
-
-      <article class="project-card reveal">
-        <h2>Kigali City Guide</h2>
-        <p>
-          An interactive city guide for Kigali showcasing attractions, restaurants, and local tips to help visitors explore the city.
-        </p>
-        <div class="tag-row">
-          <span>HTML</span>
-          <span>CSS</span>
-          <span>JavaScript</span>
-        </div>
-        <div class="card-actions">
-          <a class="btn btn-secondary" href="https://github.com/your-username/kigali-city-guide" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="btn btn-primary" href="https://kigalitour.netlify.app/" target="_blank" rel="noreferrer">Live Demo</a>
-        </div>
-      </article>
-    </section>
-
-    <section id="contact" class="page-hero section reveal">
-      <p class="eyebrow">Contact</p>
-      <h1>Let's Work Together</h1>
-      <p>
-        Reach out for project opportunities, collaborations, or conversations about frontend and full-stack development.
-      </p>
-    </section>
-
-    <section class="contact-layout section">
-      <form class="contact-form reveal">
-        <label>
-          Name
-          <input type="text" name="name" placeholder="Your name" required />
-        </label>
-        <label>
-          Email
-          <input type="email" name="email" placeholder="you@example.com" required />
-        </label>
-        <label>
-          Message
-          <textarea name="message" rows="6" placeholder="Tell me about your project or idea" required></textarea>
-        </label>
-        <button class="btn btn-primary" type="submit">Send Message</button>
-      </form>
-
-      <aside class="contact-card reveal">
-        <h2>Social Links</h2>
-        <div class="social-stack">
-          <a class="social-link" href="https://www.linkedin.com/in/ituze-liza" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4.98 3.5C4.98 4.88 3.93 6 2.3 6S-.38 4.88-.38 3.5 1.05 1 2.68 1s2.3 1.12 2.3 2.5Zm.02 4.5H1.96V23H5V8Zm4.8 0H7.08V23h2.7v-7.8c0-2.05.38-4.03 2.92-4.03 2.5 0 2.54 2.34 2.54 4.16V23h2.72v-8.33c0-4.08-.88-7.22-5.35-7.22-2.15 0-3.59 1.18-4.18 2.3h-.06V8Z"/>
-            </svg>
-            <span class="sr-only">LinkedIn</span>
-          </a>
-          <a class="social-link" href="https://github.com/lizaituze" target="_blank" rel="noreferrer" aria-label="GitHub">
-            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.48v-1.77c-2.78.62-3.37-1.22-3.37-1.22-.46-1.2-1.12-1.52-1.12-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.59 2.34 1.13 2.91.86.09-.67.35-1.13.63-1.39-2.22-.26-4.56-1.13-4.56-5.02 0-1.11.38-2.01 1-2.72-.1-.26-.43-1.3.1-2.71 0 0 .82-.27 2.7 1.04a9.02 9.02 0 0 1 4.9 0c1.88-1.31 2.7-1.04 2.7-1.04.53 1.41.2 2.45.1 2.71.62.71 1 1.61 1 2.72 0 3.9-2.35 4.75-4.58 5 .36.32.68.95.68 1.92v2.85c0 .27.18.59.69.48A10.28 10.28 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
-            </svg>
-            <span class="sr-only">GitHub</span>
-          </a>
-        </div>
-        <p>
-          I am open to internships, entry-level opportunities, and freelance frontend work.
-        </p>
-      </aside>
+    <!-- Contact -->
+    <section class="section wrap" id="contact">
+      <div class="contact">
+        <p class="label">// 05. contact</p>
+        <h2>Let's work together</h2>
+        <p>I'm open to internships, junior developer roles and collaborations. My inbox is always open.</p>
+        <a class="btn btn-primary" href="mailto:lizaituze1@gmail.com">Say hello → lizaituze1@gmail.com</a>
+      </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© 2026 Liza Ituze. All rights reserved.</p>
-    <div class="social-links">
-      <a class="social-link" href="https://www.linkedin.com/in/ituze-liza" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4.98 3.5C4.98 4.88 3.93 6 2.3 6S-.38 4.88-.38 3.5 1.05 1 2.68 1s2.3 1.12 2.3 2.5Zm.02 4.5H1.96V23H5V8Zm4.8 0H7.08V23h2.7v-7.8c0-2.05.38-4.03 2.92-4.03 2.5 0 2.54 2.34 2.54 4.16V23h2.72v-8.33c0-4.08-.88-7.22-5.35-7.22-2.15 0-3.59 1.18-4.18 2.3h-.06V8Z"/>
-        </svg>
-        <span class="sr-only">LinkedIn</span>
-      </a>
-      <a class="social-link" href="https://github.com/lizaituze" target="_blank" rel="noreferrer" aria-label="GitHub">
-        <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.1.68-.22.68-.48v-1.77c-2.78.62-3.37-1.22-3.37-1.22-.46-1.2-1.12-1.52-1.12-1.52-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.59 2.34 1.13 2.91.86.09-.67.35-1.13.63-1.39-2.22-.26-4.56-1.13-4.56-5.02 0-1.11.38-2.01 1-2.72-.1-.26-.43-1.3.1-2.71 0 0 .82-.27 2.7 1.04a9.02 9.02 0 0 1 4.9 0c1.88-1.31 2.7-1.04 2.7-1.04.53 1.41.2 2.45.1 2.71.62.71 1 1.61 1 2.72 0 3.9-2.35 4.75-4.58 5 .36.32.68.95.68 1.92v2.85c0 .27.18.59.69.48A10.28 10.28 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
-        </svg>
-        <span class="sr-only">GitHub</span>
-      </a>
-    </div>
+  <footer class="footer wrap">
+    <p>© <span class="year">2026</span> Liza Ituze</p>
+    <p>Designed &amp; built by Liza Ituze</p>
   </footer>
 
   <script src="script.js"></script>
